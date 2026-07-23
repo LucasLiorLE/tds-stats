@@ -1174,7 +1174,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Sniper": {
     "strategy": [
@@ -2240,7 +2241,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Paintballer": {
     "strategy": [
@@ -3268,7 +3270,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Demoman": {
     "strategy": [
@@ -4687,17 +4690,63 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 4|Upgrade Title = Expert's Ordnance|Cost = 5,500|Image = |Information = +2 Range 1.5 > 1 Firerate +10 Damage Sell Price changes to 3,283}} |{{Upgrade|Level = Level 1|Upgrade Title = Further Throwing|Cost = 150|Image = |Information = +2 Range 1.75 > 1.5 Firerate Sell Price changes to 241}} }}"
   },
   "Boomerang": {
     "strategy": [
       {
-        "text": "Placeholder"
+        "text": "This tower is best placed in areas where it can reliably pierce enemies.",
+        "children": [
+          {
+            "text": "Good examples include in front of straight paths or slightly to the side of the path."
+          }
+        ]
+      },
+      {
+        "text": "This tower can be used against lead and flying enemies, but it will struggle against single high-health ones such as the Frost Mage or the Elite Lead.",
+        "children": [
+          {
+            "text": "It can however perform well against groups of weaker enemies such as the Balloon."
+          },
+          {
+            "text": "Additionally, while the Boomerang cannot target hidden enemies, it can hit them if it is attacking another enemy it can detect via its pierce."
+          }
+        ]
       }
     ],
     "trivia": [
       {
-        "text": "The Level 4 upgrade name is a reference to The Lord of the Rings."
+        "text": "The Boomerang is heavily based on the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey] from Bloons Tower Defense.",
+        "children": [
+          {
+            "text": "Its ability to be upgraded to damage Lead enemies when upgraded might be a reference to the Red Hot 'Rangs upgrade that allows the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey] to do the same."
+          }
+        ]
+      },
+      {
+        "text": "The store description of the Boomerang is a reference to the Avatar, the Last Airbender franchise.",
+        "children": [
+          {
+            "text": "It is the second store description to make this reference, after the first store description for the Executioner."
+          }
+        ]
+      },
+      {
+        "text": "The Level 4 upgrade name is a reference to The Lord of the Rings.",
+        "children": [
+          {
+            "text": "It might also be a reference to the Glaive Lord upgrade for the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey], as it additionally throws similar projectiles at this level."
+          }
+        ]
+      },
+      {
+        "text": "The Boomerang is currently the only Starter tower to not be able to detect hidden enemies.",
+        "children": [
+          {
+            "text": "In spite of this, it can still damage hidden enemies if it is attacking a different enemy."
+          }
+        ]
       }
     ],
     "update_history": [
@@ -5943,7 +5992,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Freezer": {
     "strategy": [
@@ -7200,7 +7250,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Assassin": {
     "strategy": [
@@ -7715,7 +7766,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Militant": {
     "strategy": [
@@ -9143,7 +9195,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Shotgunner": {
     "strategy": [
@@ -10757,7 +10810,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Hunter": {
     "strategy": [
@@ -11627,7 +11681,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Pyromancer": {
     "strategy": [
@@ -13168,7 +13223,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Ace_Pilot": {
     "strategy": [
@@ -16654,7 +16710,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Electroshocker": {
     "strategy": [
@@ -20403,7 +20460,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Military_Base": {
     "strategy": [
@@ -22217,7 +22275,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Crook_Boss": {
     "strategy": [
@@ -24851,7 +24910,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 3|Upgrade Title = Tommy Goons|Cost = 14,000|Image = |Information = 0.6 > 0.2 Firerate +3 Range Sell Price changes to 6,833}} {{Upgrade|Level = Level 4|Upgrade Title = The Godfather|Cost = 47,500|Image = |Information = +15 Damage 0.2 > 0.12 Firerate Sell Price changes to 22,666}} | {{Upgrade|Level = Level 3|Upgrade Title = Tommy Goons|Cost = 5,000|Image = |Information = 0.6 > 0.2 Firerate +1.5 Range Sell Price changes to 2,441}} {{Upgrade|Level = Level 4|Upgrade Title = The Godfather|Cost = 16,000|Image = |Information = +4 Damage +1 Range 0.2 > 0.12 Firerate Sell Price changes to 7,525}} }}"
   },
   "Commander": {
     "strategy": [
@@ -26039,7 +26099,8 @@
           }
         ]
       }
-    ]
+    ],
+    "abilities": "Information = Boosts all towers' firerate in its range by a variable amount for 10 seconds. Additionally, the Commander will be able to attack enemies with its own weapon for 10 seconds."
   },
   "Warden": {
     "strategy": [
@@ -27156,7 +27217,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Cowboy": {
     "strategy": [
@@ -28921,7 +28983,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "DJ_Booth": {
     "strategy": [
@@ -30197,7 +30260,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 3|Upgrade Title = Thrifty Music|Cost = 3,000|Image = |Information = {{CollapsibleUpgrade|Style = DJPurple|Title = Purple Track|Description = 15% > 17.5% Range Buff +3 Pulses •1.5 Cooldown •20 Knockback Force •6 Max Hits 0 > 5 Slowness Time 0% > 10% Base Slowness 0% > 1% Slowness per Tower 0% > 25% Max Slowness }} Sell Price changes to 1,800}} {{Upgrade|Level = Level 4|Upgrade Title = Audio Visualizer|Cost = 8,000|Image = |Information = +1.5 Range Description = 17.5% > 22.5% Range Buff 5 > 8 Slowness Time 25% > 30% Max Slowness {{CollapsibleUpgrade|Style = DJRed|Title = Red Track|Description = 12.5% > 15% Damage Buff +25 Damage 2% > 3% Base Defense Drop 10% > 12% Max Defense Drop Max Defense Drop }} Sell Price changes to 4,466}} {{Upgrade|Level = Level 5|Upgrade Title = Apocalypse Rave|Cost = 20,000|Image = |Information = +1.5 Range Description = Applies all buffs at all times, but at reduced power if its track is not active •10% Range Buff •5% Discount Buff •7.5% Damage Buff Description = 22.5% > 25% Range Buff +1 Pulses +2 Max Hits 8 > 10 Slowness Time 30% > 35% Max Slowness {{CollapsibleUpgrade|Style = DJRed|Title = Red Track|Description = 15% > 20% Damage Buff +25 Damage +1 Pulses 3% > 5% Base Defense Drop 12% > 15% Max Defense Drop Max Defense Drop }} Sell Price changes to 11,133}}"
   },
   "Tesla": {
     "strategy": [
@@ -30985,7 +31049,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 3|Upgrade Title = Black Market Tech|Cost = 5,950|Image = |Information = +3 Damage 1 > 0.8 Firerate +1 Range +2 Poison Damage 3 > 4 Bullet Count Sell Price changes to 2,983}} | {{Upgrade|Level = Level 3|Upgrade Title = Black Market Tech|Cost = 5,150|Image = |Information = +3 Damage 1.1 > 0.9 Firerate +2 Poison Damage 5 > 5.5 Poison Time 0.9 > 0.6 Tick Sell Price changes to 2,550}} }}"
   },
   "Minigunner": {
     "strategy": [
@@ -32286,7 +32351,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Ranger": {
     "strategy": [
@@ -33894,7 +33960,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Pursuit": {
     "strategy": [
@@ -35907,7 +35974,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{PathTabber | | }} | {{PathTabber | | }} }}"
   },
   "Gatling_Gun": {
     "strategy": [
@@ -36732,7 +36800,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Turret": {
     "strategy": [
@@ -37954,7 +38023,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Mortar": {
     "strategy": [
@@ -39518,7 +39588,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Mercenary_Base": {
     "strategy": [
@@ -41297,7 +41368,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 3|Upgrade Title = Improved Training|Cost = 9,650|Image = |Information = +2 Range 10% Damage Buff Description = •135 Health •30 Damage •1.3 Firerate •20 Range •5 Explosion Range •150 Lifespan •25s Spawnrate Sell Price changes to 5,500}} {{Upgrade|Level = Level 4|Upgrade Title = Riot Control|Cost = 10,000|Image = |Information = +1 Unit Queue {{CollapsibleUpgrade|Title = Spawns Riot Guard|Description = •800 Health •10% Defense •50 Damage •15 Knockback Force Knockback Force •1.5 Firerate •4 Range •10 Max Hits •4 Charge Time •75 Lifespan •40s Spawnrate •Hidden Detection Hidden Detection}} Sell Price changes to 8,833}} {{Upgrade|Level = Level 6|Upgrade Title = Enhanced Equipment|Cost = 45,000|Image = |Information = 12.5% > 15% Damage Buff {{CollapsibleUpgrade|Title = Upgraded Grenadier|Description = •325 Health •10% Defense •40 Damage •1.2 Firerate •21.5 Range •6 Explosion Range •150 Lifespan •25s Spawnrate }} Description = •600 Health •20 Heal •0.2 Firerate •35 Range •150 Lifespan •10 Max Targets •15 Shield Cooldown •30s Spawnrate {{CollapsibleUpgrade|Title = Upgraded Riot Guard|Description = •2,000 Health •15% Defense •50 Damage •25 Knockback Force Knockback Force •1 Firerate •4 Range •75 Lifespan •10 Max Hits •3 Charge Time •40s Spawnrate }} Sell Price changes to 28,000}} | {{Upgrade|Level = Level 3|Upgrade Title = Improved Training|Cost = 7,000|Image = |Information = +2 Range 10% Damage Buff Description = •125 Health •50 Damage •1.525 Firerate •19 Range •4.5 Explosion Range •240 Lifespan •40s Spawnrate Sell Price changes to 4,266}} {{Upgrade|Level = Level 4|Upgrade Title = Riot Control|Cost = 10,000|Image = |Information = +1 Unit Queue {{CollapsibleUpgrade|Title = Spawns Riot Guard|Description = •800 Health •10% Defense •50 Damage •15 Knockback Force Knockback Force •1.5 Firerate •4 Range •10 Max Hits •4 Charge Time •75 Lifespan •50s Spawnrate •Hidden Detection Hidden Detection}} Sell Price changes to 7,600}} {{Upgrade|Level = Level 6|Upgrade Title = Enhanced Equipment|Cost = 35,000|Image = |Information = 10% > 20% Damage Buff {{CollapsibleUpgrade|Title = Upgraded Grenadier|Description = •300 Health •10% Defense •80 Damage •1.25 Firerate •20 Range •4.5 Explosion Range •240 Lifespan •40s Spawnrate }} Description = •600 Health •20 Heal •0.2 Firerate •35 Range •150 Lifespan •10 Max Targets •15 Shield Cooldown •30s Spawnrate {{CollapsibleUpgrade|Title = Upgraded Riot Guard|Description = •2,000 Health •15% Defense •50 Damage •25 Knockback Force Knockback Force •1 Firerate •4 Range •75 Lifespan •10 Max Hits •3 Charge Time •50s Spawnrate }} Sell Price changes to 24,266}} }}"
   },
   "Brawler": {
     "strategy": [
@@ -42550,7 +42622,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 2|Upgrade Title = Enhanced Gauntlets|Cost = 1,200|Image = |Information = +9 Damage {{CollapsibleUpgrade|Title = Attack Combo|Description = •21 Final Hit Damage •3 Hit Count •0.6 Cooldown •Knocks back enemies on final hit •17.5 Knockback Force}} Sell Price changes to 566}} {{Upgrade|Level = Level 3|Upgrade Title = Pack a Punch|Cost = 2,500|Image = |Information = +10 Damage +Hidden Detection Hidden Detection 0.6 > 0.5 Swingrate +27 Final Hit Damage 0.6 > 0.5 Cooldown +6.5 Knockback Force Sell Price changes to 1,400}} {{Upgrade|Level = Level 4|Upgrade Title = GALVAKNUCKLES|Cost = 3,500|Image = |Information = +0.5 Range +11 Damage +22 Final Hit Damage +4 Knockback Force {{CollapsibleUpgrade|Title = Reposition Ability|Description = •7.5 Reposition Range •Knocks back all hit enemies •25 Knockback Force •The Brawler leaps to a selected spot on the map •50 Reposition Damage }} Sell Price changes to 2,566}} {{Upgrade|Level = Level 5|Upgrade Title = Boreas' Fury|Cost = 7,777|Image = |Information = +1 Range +15 Damage +30 Final Hit Damage +50 Reposition Damage 0.5 > 0.4 Swingrate 0.5 > 0.4 Cooldown +4 Knockback Force +2.5 Reposition Range Sell Price changes to 5,159}} | {{Upgrade|Level = Level 2|Upgrade Title = Enhanced Gauntlets|Cost = 950|Image = |Information = +2 Damage {{CollapsibleUpgrade|Title = Attack Combo|Description = •23 Final Hit Damage •3 Hit Count •0.75 Cooldown •Knocks back enemies on final hit •17.5 Knockback Force}} Sell Price changes to 616}} {{Upgrade|Level = Level 3|Upgrade Title = Pack a Punch|Cost = 2,250|Image = |Information = +Hidden Detection Hidden Detection +8 Damage +15 Final Hit Damage 0.75 > 0.65 Cooldown +2.5 Knockback Force {{CollapsibleUpgrade|Title = Reposition Ability|Description = •10 Reposition Range •Knocks back all hit enemies •25 Knockback Force •20 Reposition Damage •The Brawler leaps to a selected spot on the map}} Sell Price changes to 1,366}} {{Upgrade|Level = Level 4|Upgrade Title = Prototype Frame|Cost = 5,200|Image = |Information = +0.5 Range +18 Damage +29 Final Hit Damage +60 Reposition Damage 0.6 > 0.5 Swingrate 0.6 > 0.5 Cooldown +4 Knockback Force Sell Price changes to 3,100}} {{Upgrade|Level = Level 5|Upgrade Title = Faster Hydraulics|Cost = 12,000|Image = |Information = +0.5 Range +32 Damage +76 Final Hit Damage +70 Reposition Damage +6 Knockback Force Sell Price changes to 7,100}} }}"
   },
   "Necromancer": {
     "strategy": [
@@ -44059,7 +44132,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber |{{Upgrade|Level = Level 1|Upgrade Title = Soul Forge|Cost = 3,950|Image = |Information = +5 Damage 1.2 > 1.1 Firerate +20 Soul Meter 1.5 > 1 Build Time Sell Price changes to 2,716}} {{Upgrade|Level = Level 2|Upgrade Title = Skull Centrifuge|Cost = 11,320|Image = |Information = +3 Range +10 Damage +3 Max Gravestone +55 Soul Meter +2 Sword Skeleton Limit +Hidden Detection Hidden Detection Sell Price changes to 6,490}} {{Upgrade|Level = Level 3|Upgrade Title = Graveward|Cost = 26,650|Image = |Information = +2 Range 1.1 > 0.8 Firerate +15 Damage 1 > 2 Max Gravestone Level •Giant Skeleton - 2 Limit, 15.38% Chance •Sword Skeleton - 2 Limit, 38.46% Chance •Skeleton Knight - 1 Limit, 23.08% Chance •Hallow Guard - 1 Limit, 23.08% Chance +225 Soul Meter 1 > 0.8 Build Time 75 > 60 Projectile Speed {{CollapsibleUpgrade|Title = Spawns Skeleton Knight|Description = •87 Damage •0.7 Firerate •15% Defense •6 Range •235 Health •3.3 Speed •Hidden Detection Hidden Detection}} {{CollapsibleUpgrade|Title = Spawns Hallow Guard|Description = •2 Range •2,000 Health •15% Defense •3.5 Speed }} Sell Price changes to 15,373}} {{Upgrade|Level = Level 4|Upgrade Title = Apostle Of Hades|Cost = 65,000|Image = |Information = 0.8 > 0.4 Firerate +Lead Detection Lead Detection +8 Range -17 Damage +2 Max Hits +3 Max Gravestone Pierce attack replaced with beam attack, which can stack on one enemy if not enough enemies are in range. +500 Gravestone Explosion Damage •5 Gravestone Explosion Range 2 > 3 Max Gravestone Level •Hallow Guard - 3 Limit, 40% Chance •Executioner Skeleton - 1 Limit, 20% Chance •Skeleton Knight - 5 Limit, 40% Chance +1,215 Soul Meter {{CollapsibleUpgrade|Title = Spawns Executioner Skeleton|Description = •75 Damage •25% Defense •6 Firerate •0.1 Tick •32 Range •3,000 Health •2 Speed •Hidden Detection Hidden Detection •Flying Detection Flying Detection •Lead Detection Lead Detection}} Sell Price changes to 37,040}} | {{Upgrade|Level = Level 2|Upgrade Title = Soul Forge|Cost = 3,500|Image = |Information = +3 Range +1 Gravestone Spawn Count +2 Max Gravestone +36 Soul Meter +Hidden Detection Hidden Detection Sell Price changes to 2,000}} {{Upgrade|Level = Level 3|Upgrade Title = Skull Centrifuge|Cost = 10,000|Image = |Information = +2 Range 1.2 > 0.8 Firerate +18 Damage 1 > 2 Max Gravestone Level •Giant Skeleton - 1 Limit, 20% Chance •Sword Skeleton - 4 Limit, 50% Chance •Skeleton Knight - 1 Limit, 30% Chance +224 Soul Meter 1 > 0.8 Build Time Sell Price changes to 5,333}} {{Upgrade|Level = Level 4|Upgrade Title = Apostle Of Hades|Cost = 40,000|Image = |Information = 0.8 > 0.4 Firerate +6 Range -10 Damage +1 Max Hits +3 Max Gravestone Pierce attack replaced with beam attack, which can stack on one enemy if not enough enemies are in range. +500 Gravestone Explosion Damage •4 Gravestone Explosion Range 2 > 3 Max Gravestone Level •Hallow Guard - 2 Limit, 40% Chance •Executioner Skeleton - 1 Limit, 20% Chance •Skeleton Knight - 6 Limit, 40% Chance +990 Soul Meter {{CollapsibleUpgrade|Title = Spawns Executioner Skeleton|Description = •75 Damage •6 Firerate •0.1 Tick •32 Range •3,000 Health •25% Defense •2 Speed •Hidden Detection Hidden Detection •Flying Detection Flying Detection •Lead Detection Lead Detection}} {{CollapsibleUpgrade|Title = Spawns Hallow Guard|Description = •2 Range •2,000 Health •15% Defense •3.5 Speed }} Sell Price changes to 18,666}} }}"
   },
   "Accelerator": {
     "strategy": [
@@ -45655,7 +45729,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | | }}"
   },
   "Engineer": {
     "strategy": [
@@ -47576,7 +47651,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{Upgrade|Level = Level 2|Upgrade Title = Makeshift Radar|Cost = 900|Image = |Information = +4 Damage +2 Range +Hidden Detection Hidden Detection Sell Price changes to 608}} {{Upgrade|Level = Level 4|Upgrade Title = Heavy Construction|Cost = 6,250|Image = |Information = +10 Damage +3 Range -1 Build Range 1 > 0.9 Firerate Sell Price changes to 3,384}} {{Upgrade|Level = Level 6|Upgrade Title = Illegal Gun Parts|Cost = 32,500|Image = |Information = +10 Damage +1.5 Range -1 Build Range 0.75 > 0.6 Firerate +1 Max Units Sell Price changes to 18,384}} | {{Upgrade|Level = Level 5|Upgrade Title = Heavy Construction|Cost = 12,500|Image = |Information = +10 Damage +1 Max Units Sell Price changes to 5,750}} {{Upgrade|Level = Level 6|Upgrade Title = Illegal Gun Parts|Cost = 32,500|Image = |Information = +18 Damage +2 Range -0.5 Deadzone Range 0.75 > 0.6 Firerate Sell Price changes to 14,916}} }}"
   },
   "Hacker": {
     "strategy": [
@@ -48381,7 +48457,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PVPTabber | {{PathTabber | | }} | {{PathTabber | | }} }}"
   },
   "Juggernaut": {
     "trivia": [
@@ -49159,7 +49236,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{PathTabber | |{{Upgrade|Level = Level 4|Evolution Level = 0|Upgrade Title = Experimental Weaponry|Cost = 40,000|Image = |Information = 0.12 > 0.1 Firerate +12 Damage +Lead Detection Lead Detection {{CollapsibleUpgrade|Title = Unlocks Experimental Weaponry|Description = \"Fine. I'll do it myself.\" Juggernaut equips an experimental multi-barrel minigun, with special rounds that deal extra damage to boss enemies. •1.4 Boss Multiplier }} Sell Price changes to 25,233}} }}"
   },
   "Operator": {
     "strategy": [
@@ -49338,10 +49416,21 @@
         "text": "The Kingpin is one of the first three evolved towers revealed in 2020 prior to the release of the Overhaul Update."
       },
       {
-        "text": "The Kingpin’s top path upgrade names are likely referencing those of the Golden Crook Boss."
+        "text": "The Kingpin's top path upgrade names are likely referencing those of the Golden Crook Boss."
       },
       {
-        "text": "Kingpin's voice actor is [https://x.com/mitchmarcmedia Mitch Kaye]."
+        "text": "The Kingpin's voice actor is [https://x.com/mitchmarcmedia Mitch Kaye]."
+      }
+    ],
+    "upgrades": "{{PathTabber |{{Upgrade |Level = Level 4 |Evolution Level = 0 |Upgrade Title = LV. 10 Bounty Hunter |Cost = 7,250 |Image = |Information = +Lead Detection Lead Detection 0.14 > 1.65 Firerate +148 Damage Sell Price changes to 7,416}} {{Upgrade |Level = Level 5 |Evolution Level = 5 |Upgrade Title = LV. 50 Flashy Business |Cost = 16,500 |Image = |Information = +135 Damage Description = +30 Health +3 Damage +4 Range 0.22 > 0.2 Firerate Sell Price changes to 12,916}} {{Upgrade |Level = Level 6 |Evolution Level = 15 |Upgrade Title = LV. 999 BOSS |Cost = 38,500 |Image = |Information = 1.65 > 0.8 Firerate +1.5 Range -70 Damage Description = +125 Health +1 Damage +1.5 Range 0.2 > 0.16 Firerate 30 > 25 Spawn Time Sell Price changes to 25,750}} |{{Upgrade |Level = Level 4 |Evolution Level = 0 |Upgrade Title = Underworld Backup |Cost = 14,000 |Image = |Information = 0.14 > 0.12 Firerate +2 Range +5 Damage +1 Unit Queue Description = +30 Health +3 Damage +4 Range 0.22 > 0.2 Firerate Sell Price changes to 9,666}} {{Upgrade |Level = Level 5 |Evolution Level = 10 |Upgrade Title = B.P. Operations |Cost = 32,500 |Image = |Information = +1 Range +17 Damage Description = +125 Health +1 Damage +1.5 Range 0.2 > 0.16 Firerate 30 > 25 Spawn Time {{CollapsibleUpgrade|Title = Upgraded Bouncer|Description = +200 Health +10 Damage 0% > 10% Defense 45 > 40 Spawn Time }} Sell Price changes to 20,500}} {{Upgrade |Level = Level 6 |Evolution Level = 20 |Upgrade Title = Golden Syndicate |Cost = 64,000 |Image = |Information = +Lead Detection Lead Detection 0.12 > 0.1 Firerate +12 Damage Description = +100 Health +2 Damage +2.5 Range 0.16 > 0.12 Firerate {{CollapsibleUpgrade|Title = Upgraded Bouncer|Description = +250 Health +5 Damage +0.5 Range 10% > 15% Defense }} Sell Price changes to 41,833 }} }}",
+    "update_log": [
+      {
+        "text": "17 July 2026 - v2.3.0",
+        "children": [
+          {
+            "text": "Kingpin added."
+          }
+        ]
       }
     ]
   },
@@ -51445,7 +51534,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 3|Upgrade Title = Lvl 3. Gamer|Cost = 16,500|Image = |Information = +3 Range 0.55 > 0.18 Firerate Sell Price changes to 7,900}} {{Upgrade|Level = Level 4|Upgrade Title = Lvl. 4 GOD|Cost = 50,000|Image = |Information = +17 Damage 0.18 > 0.12 Firerate Sell Price changes to 24,566}}"
   },
   "Golden_Pyromancer": {
     "strategy": [
@@ -58358,7 +58448,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 2|Upgrade Title = Bloodlust|Cost = 4,800|Image = |Information = 0.4 > 0.6 Firerate +Freeze Immunity Freeze Immune +Lead Detection Lead Immune +0.1 Crit Multiplier Sell Price Changes to 2,733}}"
   },
   "Frost_Blaster": {
     "strategy": [
@@ -61923,7 +62014,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 1|Upgrade Title = Extra Honey|Cost = 400|Image = |Information = +2 Stack Limit Sell Price changes to 433}} {{Upgrade|Level = Level 2|Upgrade Title = Aggressive Bees|Cost = 1,250|Image = |Information = +2 Range +2 Damage 2.1 > 4.1 Sting Time +3 Stack Limit Sell Price changes to 850}} {{Upgrade|Level = Level 3|Upgrade Title = Bee Certified Weapons|Cost = 2,000|Image = |Information = -4 Damage +3 Range 1.2 > 1.5 Firerate 4.1 > 5.25 Sting Time 1 > 0.75 Tick +6 Stack Limit Sell Price changes to 1,516}} {{Upgrade|Level = Level 4|Upgrade Title = Beehive of Madness|Cost = 5,750|Image = |Information = 1.5 > 1.25 Firerate +2 Range 5.25 > 7.5 Sting Time +13 Stack Limit Description = 6 > 7 Explosion Range +40 Grenade Damage Sell Price changes to 3,433}} {{Upgrade|Level = Level 5|Upgrade Title = Beekeeper of Death|Cost = 10,000|Image = |Information = +1 Bee Damage 7.5 > 15 Sting Time +5 Stack Limit Description = 7 > 8 Explosion Range +55 Grenade Damage Sell Price changes to 6,766}}"
   },
   "Toxic_Gunner": {
     "strategy": [
@@ -64697,7 +64789,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 2|Upgrade Title = Unpaid Labor|Cost = 1,800|Image = |Information = Description = Replaces Snowball Elf •30 Health •5 Damage •0.5 Firerate •22 Range •25 Spawnrate •35 Projectile Speed Sell Price changes to 816}} {{Upgrade|Level = Level 3|Upgrade Title = Cookie Cutting|Cost = 4,500|Image = |Information = {{CollapsibleUpgrade|Title = Spawns Guardian Elf|Description = Replaces Elf •75 Health •30% Defense •27 Damage •7.5 Range •0.5 Firerate •20 Spawnrate •Hidden Detection Hidden Detection}} Sell Price changes to 2,316}} {{Upgrade|Level = Level 4|Upgrade Title = A Violent Night|Cost = 10,750|Image = |Information = {{CollapsibleUpgrade|Title = Upgraded Guardian Elf|Description = +25 Health 30% > 50% Defense +13 Damage }} Description = Guardian Elf, you go left. Gunner Elf, you go right. And Ripped Elf? Make this a violent night! Sell Price changes to 5,900}}"
   },
   "Jester": {
     "strategy": [
@@ -67798,7 +67891,9 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 2|Upgrade Title = Experimental Tech|Cost = 4,000|Image = |Information = +5 Damage +2 Range +Hidden Detection Hidden Detection Description = 3 > 4 Burn Time Description = 10% > 15% Max Slowdown Description = Creates an Ice Turret in the selected spot, which freezes enemies on max chillness •10 Damage •0.45 Firerate •10 Range •1,000 Health •45 Second Lifespan •2.5% Slowdown per Hit •15% Max Slowdown •5 Slowdown Time •2 Freeze Time •50 Ability Cooldown Sell Price changes to 2,500}} {{Upgrade|Level = Level 3|Upgrade Title = Improved Exhaust Systems|Cost = 8,000|Image = |Information = +2 Damage 4 > 5 Burst Size 0.6 > 0.5 Burst Cooldown Description = +2 Burn Damage 4 > 2 Burn Time 0.5 > 0.25 Burn Tick Description = 2.5% > 5% Slowdown per Hit Description = +10 Damage +2.5 Range 0.45 > 0.35 Firerate 2.5% > 5% Slowdown per Hit Sell Price changes to 5,166}} {{Upgrade|Level = Level 4|Upgrade Title = Frost Fire Specialist|Cost = 15,000|Image = |Information = +4 Damage 5 > 7 Burst Size 0.2 > 0.125 Firerate 0.5 > 0.4 Burst Cooldown Description = 2 > 4 Burn Time Description = 15% > 20% Max Slowdown Description = +8 Damage +2.5 Range 0.35 > 0.3 Firerate 15% > 20% Max Slowdown Sell Price changes to 10,166}}",
+    "abilities": "Information = Creates a shockwave, which deals damage to enemies, knocks them back and sets them on fire. Information = Creates an Ice Turret in the selected spot, which chills and freezes enemies."
   },
   "Firework_Technician": {
     "strategy": [
@@ -68388,7 +68483,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 1|Upgrade Title = Bio Chemistry|Cost = 600|Image = |Information = Description = +4 Damage +50 Health Sell Price changes to 450}} {{Upgrade|Level = Level 2|Upgrade Title = Scientific Breakthrough|Cost = 1,850|Image = |Information = +1 Unit Queue Description = +4 Damage +1.5 Range 2 > 1.8 Firerate +100 Health 3 > 4 Explosion Range +1 Poison Damage 5% > 7.5% Slowdown Sell Price changes to 1,066}} {{Upgrade|Level = Level 3|Upgrade Title = Flower Power|Cost = 4,500|Image = |Information = Description = +16 Damage +2.5 Range •1.1 > 1 Firerate +200 Health Description = +13 Damage +1.5 Range +200 Health 4 > 4.5 Explosion Range +2 Poison Damage 0.75 > 0.6 Poison Tick Sell Price changes to 2,566}}"
   },
   "Warlock": {
     "strategy": [
@@ -68738,7 +68834,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 2|Upgrade Title = Forbidden Arts|Cost =6,800|Image = |Information = +Hidden Detection Hidden Detection Description = +65 Damage +0.5 Range Sell Price Changes to 4,500}} {{Upgrade|Level = Level 3|Upgrade Title = Pact of the Blade|Cost =12,000|Image = |Information = Description = +60 Damage 2 > 1.8 Swingrate Sell Price Changes to 8,500}} {{Upgrade|Level = Level 4|Upgrade Title = Eldritch Knight|Cost =20,000|Image = |Information = Description = +75 Damage +2 Range Sell Price Changes to 15,166}} {{Upgrade|Level = Level 5|Upgrade Title = Abyss Walker|Cost =30,000|Image = |Information = +Lead Detection Lead Detection Sell Price Changes to 25,166}}"
   },
   "Spotlight_Tech": {
     "strategy": [
@@ -69493,7 +69590,8 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 4|Upgrade Title = Ultra Charged Body Armor|Cost = 50,000|Image = |Information = +25 Damage +6 Range +Hidden Detection Hidden Detection +1 Rockey Volley Count +20 Rocket Damage 4.5 > 6 Explosion Range Description = Now also applies a Damage Buff. •10% Damage Buff Sell Price changes to 27,750 }}"
   },
   "Mecha_Base": {
     "strategy": [
@@ -70488,6 +70586,7 @@
           }
         ]
       }
-    ]
+    ],
+    "upgrades": "{{Upgrade|Level = Level 5|Upgrade Title = Z.O.D. MACHINE|Cost = 80,000|Image = |Information = Spawns Mark V •10,000 Health •30% Defense •34 Damage •0.1 Firerate •50 Range •50x4 Missile Damage •2 Missile Cooldown •Hidden Detection Hidden Detection •Flying Detection Flying Detection Description = Mikey Boss Sell Price changes to 33,733}}"
   }
 }

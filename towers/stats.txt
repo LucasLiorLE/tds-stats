@@ -2620,10 +2620,21 @@ $FSE-CATEGORY$ = Starter
 </nowiki>}}
 
 ==Strategy==
-*Placeholder
+*This tower is best placed in areas where it can reliably pierce enemies.
+**Good examples include in front of straight paths or slightly to the side of the path.
+*This tower can be used against [[lead]] and [[flying]] enemies, but it will struggle against single high-health ones such as the [[Frost Mage]] or the [[Elite Lead]].
+**It can however perform well against groups of weaker enemies such as the [[Balloon]].
+**Additionally, while the '''Boomerang''' cannot target [[Hidden (Attribute)|hidden]] enemies, it can hit them if it is attacking another enemy it can detect via its pierce.
 
 ==Trivia==
+*The '''Boomerang''' is heavily based on the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey] from Bloons Tower Defense.
+**Its ability to be upgraded to damage Lead enemies when upgraded might be a reference to the ''Red Hot 'Rangs'' upgrade that allows the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey] to do the same.
+*The store description of the '''Boomerang''' is a reference to the ''Avatar, the Last Airbender'' franchise.
+**It is the second store description to make this reference, after the first store description for the [[Executioner]].
 *The Level 4 upgrade name is a reference to ''The Lord of the Rings''.
+**It might also be a reference to the ''Glaive Lord'' upgrade for the [https://bloons.fandom.com/wiki/Boomerang_Monkey Boomerang Monkey], as it additionally throws similar projectiles at this level.
+*The '''Boomerang''' is currently the only Starter tower to not be able to detect [[Hidden (Attribute)|hidden]] enemies.
+**In spite of this, it can still damage hidden enemies if it is attacking a different enemy.
 
 ==Update History==
 *'''17 July 2026''' - [[v2.3.0]]
@@ -28048,8 +28059,8 @@ $RC$ = $FNC-RECURSION$
 
 ==Trivia==
 *The '''Kingpin''' is one of the first three evolved towers revealed in 2020 prior to the release of the [[Overhaul v1.0|Overhaul Update]].
-*The '''Kingpin’s''' top path upgrade names are likely referencing those of the [[Golden Crook Boss]].
-*'''Kingpin's''' voice actor is [https://x.com/mitchmarcmedia Mitch Kaye].
+*The '''Kingpin's''' top path upgrade names are likely referencing those of the [[Golden Crook Boss]].
+*The '''Kingpin's''' voice actor is [https://x.com/mitchmarcmedia Mitch Kaye].
 
 ==Update Log==
 *'''17 July 2026''' - [[v2.3.0]]
@@ -40039,9 +40050,9 @@ $DREF$ = <ref>DPS assumes the flames only hit one enemy.<br/>Total DPS is calcul
 </tabber>}}
 __TOC__
 ==Description==
-The '''War Machine''' is currently a [[Towers|tower]] exclusive to anyone who is a moderator or higher in the Tower Defense Simulator Discord server, though on rare occasions it has been given to other people.
+The '''War Machine''' is currently a tower exclusive to anyone who is a moderator or higher special role in the Tower Defense Simulator Discord server, though on rare occasions it has been given to other users.
 
-The '''War Machine''' is planned to become available to more people, where it will be given to users who have contributed to the game through the workshop portal, following a review by a lead developer.<ref>https://trello.com/c/yFpL6Z12/3-%F0%9F%8E%81-reward-war-machine-tower</ref>
+The '''War Machine''' is planned to become more accessible for users, where it will be given someone who has contributed to the game through the workshop portal, following a review by a lead developer.<ref>https://trello.com/c/yFpL6Z12/3-%F0%9F%8E%81-reward-war-machine-tower</ref>
 
 The '''War Machine''' uses an exoskeleton with two miniguns. At Level 2, the exoskeleton also has a missile launcher, allowing it to fire ''Stark Missiles''. At Level 2, it also gains the ability to apply various buffs to towers in its range through its ''Command Aura''.
 

@@ -16,14 +16,97 @@ USER_AGENT = "TDSStatsFetcher/1.0 (contact@example.com)"
 REQUEST_DELAY = 0.5
 
 SECTION_HEADING_RE = re.compile(r"^==\s*(.*?)\s*==\s*$", re.MULTILINE)
-STATISTICS_BLOCK_RE = re.compile(r"\{\{neow\|<nowiki>\s*(.*?)\s*</nowiki>\}\}", re.DOTALL)
+STATISTICS_BLOCK_RE = re.compile(r"\{\{neow\|<nowiki>\s*(.*?)\s*</nowiki>\}\}", re.DOTALL | re.IGNORECASE)
+CURLY_TABBER_SECTION_RE = re.compile(r"\|\s*([A-Za-z0-9 _-]+?)\s*\|\s*(<tabber>.*?</tabber>)", re.DOTALL)
 STATISTICS_TABS_RE = re.compile(r"(?ms)^\|-\|([^=\n]+?)\s*=\s*\n(.*?)(?=^\|-\|[^=\n]+?\s*=\s*$|\Z)")
 NUMBER_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
 LEVEL_RE = re.compile(r"Level\s*(\d+(?:\.\d+)?)\+")
 PLACEHOLDER_RE = re.compile(r"^\$[A-Za-z0-9_]+\$$")
 
-GENERIC_MAIN_TITLES = ("neutral stats", "top path stats", "bottom path stats", "pvp stats", "regular stats")
+GENERIC_MAIN_TITLES = (
+    "neutral stats",
+    "top path stats",
+    "bottom path stats",
+    "pvp stats",
+    "regular stats",
+    "tower stats",
+)
+UNIT_TABLE_HEADER_HINTS = ("minion",)
 ENTRY_KEY_ORDER = ("name", "cost", "damage", "firerate", "range", "total_price")
+
+
+# Mapping from wiki table column names to damage type categories
+DAMAGE_TYPE_MAP: dict[str, str] = {
+    "splash_damage": "bomb",
+    "cannon_damage": "bomb",
+    "explosion_damage": "bomb",
+    "bomb_damage": "bomb",
+    "missile_damage": "bomb",
+    "rocket_damage": "bomb",
+    "airstrike_damage": "bomb",
+    "cluster_damage": "bomb",
+    "grenade_damage": "bomb",
+    "collision_damage": "collision",
+    "vehicle_collision": "collision",
+    "unit_collision": "collision",
+    "melee_damage": "melee",
+    "sword_damage": "melee",
+    "blade_damage": "melee",
+    "burn_damage": "burn",
+    "fire_damage": "burn",
+    "flame_damage": "burn",
+    "napalm_damage": "burn",
+    "molotov_damage": "burn",
+    "poison_damage": "poison",
+    "toxic_damage": "poison",
+    "venom_damage": "poison",
+    "sting_damage": "poison",
+    "energy_damage": "energy",
+    "electric_damage": "energy",
+    "laser_damage": "energy",
+    "plasma_damage": "energy",
+    "shock_damage": "energy",
+    "beam_damage": "energy",
+    "chill_damage": "chill",
+    "cold_damage": "chill",
+    "freeze_damage": "chill",
+    "ice_damage": "chill",
+    "frost_damage": "chill",
+}
+
+
+def group_damage_by_type(
+    entry: dict[str, Any],
+    tower_damage_type: str | None,
+) -> dict[str, Any]:
+    """Group damage values by their damage type. Firerate and range stay scalar."""
+    grouped: dict[str, Any] = dict(entry)
+    damage_types: dict[str, Any] = {}
+    keys_to_remove: set[str] = set()
+
+    for key, value in entry.items():
+        if key == "damage" and value is not None:
+            dmg_type = "regular"
+            if tower_damage_type:
+                dmg_type = tower_damage_type.lower().replace(" ", "_").replace("-", "_")
+                if "pierce" in dmg_type:
+                    dmg_type = "regular"
+            damage_types[dmg_type] = value
+            keys_to_remove.add(key)
+        elif key in DAMAGE_TYPE_MAP and value is not None:
+            dmg_type = DAMAGE_TYPE_MAP[key]
+            damage_types[dmg_type] = value
+            keys_to_remove.add(key)
+
+    for key in keys_to_remove:
+        if key in grouped:
+            del grouped[key]
+
+    if damage_types:
+        grouped["damage"] = damage_types
+
+    return grouped
+
 
 
 # ---------------------------------------------------------------------------
@@ -544,6 +627,40 @@ def parse_wikitable_tables(tab_text: str) -> list[dict[str, Any]]:
     return tables
 
 
+def split_outer_regular_pvp(stats_block: str) -> dict[str, str]:
+    # Returns raw wikitext per outer group. Three forms show up on the wiki:
+    #
+    # 1. Nested: {{Tabber|Regular|<tabber>...</tabber>|PVP|<tabber>...</tabber>}}
+    #    (Trapper: outer Regular/PVP wraps an inner tabber of trap types)
+    # 2. Plain <tabber>|-|Regular =...|-|PVP =...</tabber> (the common case)
+    # 3. Plain <tabber>|-|Name =...</tabber> where none of the names is
+    #    "Regular" - these are custom mode tabs (Archer's arrow types,
+    #    Jester's bomb types, Biologist's plant types), not a Regular/PVP
+    #    split at all, so the whole block collapses into one bucket.
+    # 4. No tabber/markers whatsoever - a single flat wikitable.
+    curly_block = extract_balanced_template(stats_block, "{{Tabber")
+    if curly_block:
+        inner = curly_block[2:-2]
+        sections = {}
+        for section_match in CURLY_TABBER_SECTION_RE.finditer(inner):
+            sections[section_match.group(1).strip()] = section_match.group(2)
+        if sections:
+            return sections
+
+    tab_matches = list(STATISTICS_TABS_RE.finditer(stats_block))
+    if tab_matches:
+        names_lower = {m.group(1).strip().lower() for m in tab_matches}
+        if "regular" in names_lower:
+            return {m.group(1).strip(): m.group(2) for m in tab_matches}
+        # Custom mode tabs (not a Regular/PVP split) - keep everything,
+        # including any text before the first tab marker, in one bucket so
+        # a leading main table (e.g. Biologist's own stats table, which sits
+        # before its Sunflower/Ivy/Nightshade tabber) isn't lost.
+        return {"Regular": stats_block}
+
+    return {"Regular": stats_block}
+
+
 def parse_statistics(section_text: str) -> dict[str, Any]:
     result: dict[str, Any] = {}
     match = STATISTICS_BLOCK_RE.search(section_text)
@@ -555,29 +672,58 @@ def parse_statistics(section_text: str) -> dict[str, Any]:
     if var_match:
         result["variables"] = parse_var_block(var_match.group(1))
 
-    tabs: dict[str, Any] = {}
-    for tab_match in STATISTICS_TABS_RE.finditer(stats_block):
-        tabs[tab_match.group(1).strip()] = {"tables": parse_wikitable_tables(tab_match.group(2).strip())}
+    outer_sections = split_outer_regular_pvp(stats_block)
+    tabs: dict[str, Any] = {
+        name: {"tables": parse_wikitable_tables(text.strip())} for name, text in outer_sections.items()
+    }
     if tabs:
         result["tabs"] = tabs
 
     return result
 
 
+SKIN_PREFIXES = ("golden ",)
+
+
 def is_main_stat_table(title: str, tower_name: str) -> bool:
     lowered = title.lower().strip()
     if not lowered:
         return True
+    if lowered in GENERIC_MAIN_TITLES:
+        return True
     tower_lowered = tower_name.replace("_", " ").strip().lower()
-    return lowered == f"{tower_lowered} stats" or lowered in GENERIC_MAIN_TITLES
+    if lowered == f"{tower_lowered} stats":
+        return True
+    # Skin-variant towers (e.g. "Golden_Crook_Boss") often reuse the base
+    # tower's table title verbatim, dropping the skin prefix - "Crook Boss
+    # Stats" instead of "Golden Crook Boss Stats".
+    for prefix in SKIN_PREFIXES:
+        if tower_lowered.startswith(prefix) and lowered == f"{tower_lowered[len(prefix):]} stats":
+            return True
+    return False
 
 
-def is_unit_stat_table(title: str, tower_name: str) -> bool:
+def is_level_progression_table(table: dict[str, Any]) -> bool:
+    # A "Level" + "Total Price" column pair means this table tracks the
+    # tower/mode's per-level purchase cost - i.e. it's a genuine upgrade
+    # progression, not a lookup table (Bleed Damage, Firework Chance, ...)
+    # or a per-unit breakdown (Support Caravan Units, which has no Level col).
+    headers_lower = {header.strip().lower() for header in table.get("headers", [])}
+    return "level" in headers_lower and "total price" in headers_lower
+
+
+def is_unit_stat_table(title: str, tower_name: str, headers: list[str] | None = None) -> bool:
     lowered = title.lower().strip()
-    if not lowered or "stats" not in lowered:
+    has_unit_header_hint = bool(headers) and any(
+        header.strip().lower() in UNIT_TABLE_HEADER_HINTS for header in headers
+    )
+    if not lowered:
         return False
-    # anything titled "<X> Stats" that isn't the tower's own table is a
-    # spawned unit (Lackey, Rifleman, Grenadier, etc.) - no keyword list needed
+    if "stats" not in lowered and not has_unit_header_hint:
+        return False
+    # anything titled "<X> Stats" (or carrying a "Minion" column, like
+    # Elf_Camp's Melee/Ranged/Splash Elves tables) that isn't the tower's own
+    # table is a spawned unit - no keyword list needed
     return not is_main_stat_table(title, tower_name)
 
 
@@ -625,6 +771,7 @@ def build_level_entry(
     names: list[str],
     detections: list[tuple[str, int]],
     immunities: list[str],
+    tower_damage_type: str | None = None,
 ) -> dict[str, Any]:
     entry: dict[str, Any] = {}
 
@@ -672,22 +819,61 @@ def build_level_entry(
     entry["detections"] = [name for name, minimum_level in detections if level >= minimum_level]
     entry["immunities"] = immunities
 
-    if entry.get("damage") is None and "splash_damage" in entry:
-        entry["damage"] = entry["splash_damage"]
+    # splash_damage is grouped into damage["bomb"] by group_damage_by_type
 
+    # Calculate DPS
+    damage_val = entry.get("damage")
+    firerate_val = entry.get("firerate")
     raw_dps = None
-    if isinstance(entry.get("damage"), (int, float)) and isinstance(entry.get("firerate"), (int, float)):
-        raw_dps = entry["damage"] / entry["firerate"]
+
+    if isinstance(damage_val, dict) and isinstance(firerate_val, (int, float)) and firerate_val > 0:
+        dps_dict: dict[str, float] = {}
+        total_dps = 0.0
+        for dmg_type, dmg in damage_val.items():
+            if isinstance(dmg, (int, float)):
+                dps = dmg / firerate_val
+                dps_dict[dmg_type] = round(dps, 4)
+                total_dps += dps
+        entry["dps"] = dps_dict
+        entry["total_dps"] = round(total_dps, 4)
+        raw_dps = total_dps
+    elif isinstance(damage_val, (int, float)) and isinstance(firerate_val, (int, float)) and firerate_val > 0:
+        raw_dps = damage_val / firerate_val
         entry["dps"] = round(raw_dps, 4)
 
     if isinstance(entry.get("total_price"), (int, float)) and raw_dps:
         entry["cost_efficiency"] = round(entry["total_price"] / raw_dps, 4)
 
     # keep the schema consistent even for towers without direct combat stats
-    for required_key in ("range", "firerate", "damage"):
-        entry.setdefault(required_key, None)
+    entry.setdefault("damage", {})
+    entry.setdefault("firerate", None)
+    entry.setdefault("range", None)
 
-    return reorder_entry(entry)
+    return reorder_entry(group_damage_by_type(entry, tower_damage_type))
+
+
+def build_track_entries(
+    tables: list[dict[str, Any]],
+    costs: list[int | float],
+    names: list[str],
+    detections: list[tuple[str, int]],
+    immunities: list[str],
+    tower_damage_type: str | None = None,
+) -> dict[str, dict[str, Any]]:
+    # Turns a set of already-selected per-level tables into a {level: entry}
+    # dict. Shared by the tower's main progression and by extra attack-mode
+    # tracks (Elementalist's Fire/Frost Mode, Trapper's trap types, ...).
+    entries: dict[str, dict[str, Any]] = {}
+    for table in tables:
+        for row in table.get("rows", []):
+            if not isinstance(row, dict):
+                continue
+            level_value = parse_template_value(row.get("Level", ""))
+            if level_value is None:
+                continue
+            level = int(level_value)
+            entries[str(level)] = build_level_entry(level, row, costs, names, detections, immunities, tower_damage_type)
+    return entries
 
 
 def build_mode_entries(
@@ -697,33 +883,144 @@ def build_mode_entries(
     detections: list[tuple[str, int]],
     immunities: list[str],
     tower_name: str,
+    tower_damage_type: str | None = None,
 ) -> dict[str, dict[str, Any]]:
-    entries: dict[str, dict[str, Any]] = {}
-    for table in mode_tables:
+    main_tables = [
+        table for table in mode_tables if is_main_stat_table(normalize_text(table.get("title", "")), tower_name)
+    ]
+    return build_track_entries(main_tables, costs, names, detections, immunities, tower_damage_type)
+
+
+def collect_extra_mode_tables(tables: list[dict[str, Any]], tower_name: str) -> dict[str, list[dict[str, Any]]]:
+    # Tables that are full per-level upgrade progressions (Level + Total
+    # Price) but aren't the tower's main table and aren't a spawned-unit
+    # "... Stats" table either - i.e. a parallel attack mode, like
+    # Elementalist's Fire Mode / Frost Mode or Trapper's trap types.
+    extra: dict[str, list[dict[str, Any]]] = {}
+    for table in tables:
         title = normalize_text(table.get("title", ""))
-        if not is_main_stat_table(title, tower_name):
+        if is_main_stat_table(title, tower_name):
             continue
+        if is_unit_stat_table(title, tower_name, table.get("headers")):
+            continue
+        if not is_level_progression_table(table):
+            continue
+        extra.setdefault(title or "Mode", []).append(table)
+    return extra
 
-        for row in table.get("rows", []):
-            if not isinstance(row, dict):
-                continue
-            level_value = parse_template_value(row.get("Level", ""))
-            if level_value is None:
-                continue
-            level = int(level_value)
-            entries[str(level)] = build_level_entry(level, row, costs, names, detections, immunities)
 
-    return entries
+def build_paths(
+    regular_tables: list[dict[str, Any]],
+    pvp_tables: list[dict[str, Any]],
+    tower_name: str,
+    regular_costs: list[int | float],
+    pvp_costs: list[int | float],
+    regular_names: list[str],
+    pvp_names: list[str],
+    detections: list[tuple[str, int]],
+    immunities: list[str],
+    tower_damage_type: str | None = None,
+    branch_names: list[str] | None = None,
+    schema: list[str] | None = None,
+) -> dict[str, Any]:
+    """Build path tracks for multi-path towers like Hacker.
+
+    Each path gets the full progression: neutral/base levels + path-specific levels.
+    For example, Hacker has Neutral Stats (levels 0-4) + Top Path Stats (level 5).
+    """
+    # Categorize tables
+    main_tables = []
+    path_tables: dict[str, list[dict[str, Any]]] = {}
+
+    for table in regular_tables:
+        title = normalize_text(table.get("title", ""))
+        if is_main_stat_table(title, tower_name):
+            main_tables.append(table)
+        elif is_level_progression_table(table):
+            # Check if this is a path table
+            is_path = False
+            if branch_names:
+                for branch in branch_names:
+                    if branch.lower() in title.lower():
+                        path_tables.setdefault(branch, []).append(table)
+                        is_path = True
+                        break
+            if not is_path:
+                # Treat as extra mode (Elementalist Fire/Frost style)
+                path_tables.setdefault(title or "Mode", []).append(table)
+
+    # Build base entries from main tables
+    base_entries = build_track_entries(main_tables, regular_costs, regular_names, detections, immunities, tower_damage_type)
+
+    # Build PVP base entries
+    pvp_main_tables = [t for t in pvp_tables if is_main_stat_table(normalize_text(t.get("title", "")), tower_name)]
+    pvp_base_entries = build_track_entries(pvp_main_tables, pvp_costs, pvp_names or regular_names, detections, immunities, tower_damage_type)
+
+    # Build PVP path tables
+    pvp_path_tables: dict[str, list[dict[str, Any]]] = {}
+    for table in pvp_tables:
+        title = normalize_text(table.get("title", ""))
+        if is_main_stat_table(title, tower_name):
+            continue
+        if is_level_progression_table(table):
+            is_path = False
+            if branch_names:
+                for branch in branch_names:
+                    if branch.lower() in title.lower():
+                        pvp_path_tables.setdefault(branch, []).append(table)
+                        is_path = True
+                        break
+            if not is_path:
+                pvp_path_tables.setdefault(title or "Mode", []).append(table)
+
+    paths: dict[str, Any] = {}
+
+    # If no branch names but we have path tables, use table titles
+    all_path_names = set(path_tables.keys()) | set(pvp_path_tables.keys())
+    if not branch_names and all_path_names:
+        branch_names = sorted(all_path_names)
+
+    if not branch_names:
+        # No paths - return empty
+        return paths
+
+    for path_name in branch_names:
+        # Start with base entries
+        path_entries: dict[str, Any] = dict(base_entries)
+
+        # Add path-specific entries (override base for same levels)
+        path_specific = build_track_entries(
+            path_tables.get(path_name, []), regular_costs, regular_names, detections, immunities, tower_damage_type
+        )
+        for level_key, entry in path_specific.items():
+            path_entries[level_key] = entry
+
+        # Add PVP data
+        pvp_path_specific = build_track_entries(
+            pvp_path_tables.get(path_name, []), pvp_costs, pvp_names or regular_names, detections, immunities, tower_damage_type
+        )
+        for level_key, entry in pvp_path_specific.items():
+            if level_key in path_entries:
+                if entry != path_entries[level_key]:
+                    path_entries[level_key]["pvp"] = entry
+            else:
+                path_entries[level_key] = {"pvp": entry}
+
+        if path_entries:
+            paths[path_name] = path_entries
+
+    return paths
 
 
 def collect_unit_tables(tables: list[dict[str, Any]], tower_name: str) -> dict[str, dict[str, Any]]:
     result: dict[str, dict[str, Any]] = {}
     for table in tables:
         title = normalize_text(table.get("title", ""))
-        if not is_unit_stat_table(title, tower_name):
+        if not is_unit_stat_table(title, tower_name, table.get("headers")):
             continue
 
-        unit_name = title.removesuffix(" Stats").strip()
+        clean_title = re.sub(r"\$[A-Za-z0-9]+\$\s*$", "", title).strip()
+        unit_name = clean_title.removesuffix(" Stats").strip()
         key = snake_case(unit_name)
         rows = [normalize_row_values(row) for row in table.get("rows", []) if isinstance(row, dict)]
         if not rows:
@@ -816,19 +1113,38 @@ def parse_update_history(section_text: str | None) -> list[dict[str, Any]]:
 
 
 def parse_misc_sections(sections: dict[str, str]) -> dict[str, Any]:
+    """Parse all non-core sections into misc data."""
     misc: dict[str, Any] = {}
 
-    strategy = parse_bullet_list(sections.get("Strategy"))
-    if strategy:
-        misc["strategy"] = strategy
+    # Known section parsers
+    section_parsers = {
+        "Strategy": parse_bullet_list,
+        "Trivia": parse_bullet_list,
+        "Update History": parse_update_history,
+    }
 
-    trivia = parse_bullet_list(sections.get("Trivia"))
-    if trivia:
-        misc["trivia"] = trivia
+    for section_name, parser in section_parsers.items():
+        if section_name in sections:
+            result = parser(sections[section_name])
+            if result:
+                key = snake_case(section_name)
+                misc[key] = result
 
-    history = parse_update_history(sections.get("Update History"))
-    if history:
-        misc["update_history"] = history
+    # Also capture raw text of any other sections not already handled
+    known_sections = {"Description", "Statistics", "Ability", "Strategy", "Trivia", "Update History", "Skins", "Notes"}
+    for section_name, content in sections.items():
+        if section_name in known_sections:
+            continue
+        key = snake_case(section_name)
+        if key not in misc:
+            # Try bullet list first, fallback to raw text
+            bullets = parse_bullet_list(content)
+            if bullets:
+                misc[key] = bullets
+            else:
+                cleaned = normalize_text(content)
+                if cleaned and len(cleaned) > 10:
+                    misc[key] = cleaned
 
     return misc
 
@@ -849,7 +1165,28 @@ def parse_page(page: dict[str, str]) -> tuple[str, dict[str, Any], dict[str, Any
     role = normalize_text(infobox.get("role")) if infobox.get("role") else None
     placement = normalize_text(infobox.get("placement")) if infobox.get("placement") else None
     footprint = parse_template_value(infobox.get("footprint", ""))
-    damage_type = normalize_text(infobox.get("damagetype", "")) if infobox.get("damagetype") else None
+    raw_damage_type = normalize_text(infobox.get("damagetype", "")) if infobox.get("damagetype") else None
+    damage_type = None
+    if raw_damage_type:
+        dt_lower = raw_damage_type.lower()
+        if "splash" in dt_lower or "explosion" in dt_lower or "bomb" in dt_lower:
+            damage_type = "bomb"
+        elif "collision" in dt_lower:
+            damage_type = "collision"
+        elif "melee" in dt_lower:
+            damage_type = "melee"
+        elif "burn" in dt_lower or "fire" in dt_lower:
+            damage_type = "burn"
+        elif "poison" in dt_lower or "toxic" in dt_lower:
+            damage_type = "poison"
+        elif "energy" in dt_lower or "electric" in dt_lower or "laser" in dt_lower:
+            damage_type = "energy"
+        elif "chill" in dt_lower or "freeze" in dt_lower or "ice" in dt_lower:
+            damage_type = "chill"
+        elif "pierce" in dt_lower:
+            damage_type = "regular"
+        else:
+            damage_type = "regular"
     immunities = parse_immunities(infobox.get("immune"))
     detections = parse_detection_list(infobox)
 
@@ -861,9 +1198,14 @@ def parse_page(page: dict[str, str]) -> tuple[str, dict[str, Any], dict[str, Any
     regular_tables = tabs.get("Regular", {}).get("tables", [])
     pvp_tables = tabs.get("PVP", {}).get("tables", [])
 
-    regular_entries = build_mode_entries(regular_tables, regular_costs, regular_names, detections, immunities, tower_name)
-    pvp_entries = build_mode_entries(pvp_tables, pvp_costs, pvp_names or regular_names, detections, immunities, tower_name)
+    regular_entries = build_mode_entries(regular_tables, regular_costs, regular_names, detections, immunities, tower_name, damage_type)
+    pvp_entries = build_mode_entries(pvp_tables, pvp_costs, pvp_names or regular_names, detections, immunities, tower_name, damage_type)
     unit_entries = build_unit_entries(regular_tables, pvp_tables, tower_name)
+    branch_names = [b.strip() for b in variables.get("FNC-BRANCH", "").split(";") if b.strip()]
+    schema = [s.strip() for s in variables.get("FNC-SCHEMA", "").split(";") if s.strip()]
+    paths = build_paths(
+        regular_tables, pvp_tables, tower_name, regular_costs, pvp_costs, regular_names, pvp_names, detections, immunities, damage_type, branch_names, schema
+    )
 
     upgrades: dict[str, Any] = {}
     all_levels = sorted({int(level) for level in regular_entries} | {int(level) for level in pvp_entries})
@@ -892,6 +1234,8 @@ def parse_page(page: dict[str, str]) -> tuple[str, dict[str, Any], dict[str, Any
         tower_data["info"]["damage_type"] = damage_type
     if unit_entries:
         tower_data["units"] = unit_entries
+    if paths:
+        tower_data["paths"] = paths
     if unlock_cost:
         tower_data["info"]["cost"] = unlock_cost
     if placement_cost is not None:
